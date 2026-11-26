@@ -1,6 +1,6 @@
 # TerraWatch — See how any place on Earth has changed
 
-**Live:** https://terrawatch.onrender.com
+**Live:** https://terrawatch-lacf.onrender.com
 
 Pick any place, such as your city, a forest or a reservoir, and two dates. TerraWatch pulls real **Sentinel-2** satellite photos, drapes them over **3D terrain**, and writes a plain-language report on what changed.
 

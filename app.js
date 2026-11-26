@@ -24,6 +24,7 @@ const LAYERS = {
     grad: "linear-gradient(90deg,#543005,#dfc27d,#f5f5f5,#80cdc1,#003c30)", ends: ["dry", "moist"] },
 };
 let layer = "rgb";
+let scenes = null; // declared early: setLayer() reads it during init
 
 // ---------- stories ----------
 const STORIES = [
@@ -194,7 +195,6 @@ function analysisBox() {
 function boxKm2([w, s, e, n]) { const lat = ((s + n) / 2) * Math.PI / 180; return (e - w) * 111.32 * Math.cos(lat) * (n - s) * 110.57; }
 
 // ---------- drawing ----------
-let scenes = null;
 function drawScenes() {
   ["after", "before"].forEach((k) => { if (map.getLayer(k)) map.removeLayer(k); if (map.getSource(k)) map.removeSource(k); });
   ["before", "after"].forEach((k, i) => {
