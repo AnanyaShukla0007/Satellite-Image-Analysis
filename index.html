@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TerraWatch — See how any place on Earth has changed</title>
+<meta name="description" content="Pick any place. TerraWatch pulls real Sentinel-2 satellite photos, renders them in 3D, and explains how the land, water and climate there have changed.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Intro overlay -->
+<div id="intro" class="intro">
+  <div class="intro-card">
+    <div class="logo">Terra<span>Watch</span></div>
+    <h2>See how any place on Earth has changed.</h2>
+    <p>Satellites photograph the entire planet every five days. TerraWatch pulls those real photos for any place you pick — your city, your village, a forest — shows them in <b>3D</b>, and explains what changed: <b>greenery, water, buildings, rainfall and temperature</b>.</p>
+    <div class="intro-steps">
+      <div><b>1</b>Pick a place<br><small>search, or tap a story</small></div>
+      <div><b>2</b>Pick two dates<br><small>before & after</small></div>
+      <div><b>3</b>Read the report<br><small>maps, numbers, meaning</small></div>
+    </div>
+    <h3>Start with a story</h3>
+    <div id="introStories" class="stories"></div>
+    <button class="link" id="skip">or explore on my own →</button>
+  </div>
+</div>
+
+<div class="app">
+  <aside id="panel">
+    <div class="logo">Terra<span>Watch</span></div>
+    <p class="sub">Real satellite photos · any place · any date since 2018</p>
+
+    <div class="search">
+      <input id="q" placeholder="Search a place — e.g. your city">
+      <button id="go">Go</button>
+    </div>
+    <button class="ghost small" id="locate">📍 Use my location</button>
+
+    <details class="box" open>
+      <summary>Stories</summary>
+      <div id="stories" class="stories compact"></div>
+    </details>
+
+    <div class="grid2">
+      <div><label>Before</label><input type="month" id="d1" min="2018-01"></div>
+      <div><label>After</label><input type="month" id="d2" min="2018-01"></div>
+    </div>
+
+    <label>Show on map</label>
+    <div class="seg" id="layerSeg">
+      <button data-l="rgb" class="on">📷 Photo</button>
+      <button data-l="cover">🗺 Land cover</button>
+      <button data-l="ndvi">🌿 Greenery</button>
+      <button data-l="ndwi">💧 Water</button>
+      <button data-l="ndmi">🔥 Dryness</button>
+    </div>
+    <p class="explain" id="layerExplain"></p>
+    <div id="legend" class="legend"></div>
+
+    <button id="run" class="primary">Analyse this area</button>
+    <div class="status" id="status">Move the map to any place, then press Analyse.</div>
+
+    <div id="report"></div>
+
+    <p class="foot">Imagery: ESA Copernicus Sentinel-2 via Microsoft Planetary Computer · Terrain: AWS/Mapzen · Climate: Open-Meteo (ERA5).<br>Built by <a href="https://github.com/AnanyaShukla0007" target="_blank">Ananya Shukla</a></p>
+  </aside>
+
+  <main class="mapzone">
+    <div id="map"></div>
+    <div class="topbar">
+      <div class="pill" id="sceneInfo">No scene loaded</div>
+      <div class="pill controls">
+        <button id="btn3d" title="Toggle 3D">⛰ 3D</button>
+        <button id="spin" title="Orbit">⟳ Orbit</button>
+      </div>
+    </div>
+    <div class="timebar" id="timebar">
+      <span id="tbBefore">Before</span>
+      <input type="range" id="slider" min="0" max="100" value="100">
+      <span id="tbAfter">After</span>
+      <button id="play" title="Flip between dates">▶</button>
+    </div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
